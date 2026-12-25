@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para mi lili bella</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--vino:#3a0715;--rojo:#a3132f;--oro:#e9c46a;--papel:#fbf1dc;--tinta:#4a1420}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(#0b1030,var(--vino) 55%,#22040c) fixed;color:var(--papel);font:500 21px/1.55 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden}
+h1,h2,.firma{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2;color:var(--oro);text-shadow:0 0 18px #e9c46a88}
+h1{font-size:3.2rem}h2{font-size:2.5rem}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:8}
+#inicio{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:20px}
+#sobre{position:relative;width:min(310px,88vw);height:200px;border:0;background:var(--papel);border-radius:8px;cursor:pointer;box-shadow:0 20px 50px #000a,0 0 40px #e9c46a55;perspective:700px}
+#sobre:after{content:"";position:absolute;inset:0;background:#efdcb5;clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.solapa{position:absolute;inset:0 0 auto;height:120px;background:#e4c98f;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:1}
+.sello{position:absolute;left:calc(50% - 34px);top:82px;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d63a52,#7d0c22);z-index:2;font-size:30px;line-height:68px;animation:latir 1.2s infinite;box-shadow:0 4px 10px #0008}
+.abierto .solapa{transform:rotateX(180deg)}.abierto .sello{opacity:0}
+@keyframes latir{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+main{display:none;max-width:520px;margin:auto;padding:0 16px 60px}
+.abrir #inicio{display:none}.abrir main{display:block;animation:entrar 1.2s}
+@keyframes entrar{from{opacity:0;transform:translateY(30px)}}
+svg{display:block;width:100%}
+.foco{animation:brillo 1s infinite alternate}.foco:nth-of-type(even){animation-delay:.5s}
+@keyframes brillo{to{opacity:.25}}
+.carta{background:radial-gradient(circle,#fffaf0,var(--papel) 60%,#efd9ad);color:var(--tinta);padding:34px 24px;border-radius:6px;box-shadow:0 0 0 6px var(--rojo),0 0 0 9px var(--oro),0 20px 50px #000b;margin:10px 4px 46px}
+.carta h2{color:var(--rojo);text-shadow:none;margin-bottom:18px}.carta p{margin-bottom:16px}
+.carta .firma{color:var(--rojo);text-shadow:none;font-size:1.9rem}
+.promesa{border:3px solid var(--oro);border-radius:200px 200px 16px 16px;padding:54px 22px 28px;background:#0b1030;box-shadow:0 0 40px #e9c46a99;font-weight:700;font-size:1.35rem}
+.promesa b{display:block;font:400 2.5rem 'Great Vibes',cursive;color:var(--oro)}
+#cuenta{color:var(--oro);margin:24px 0}
+.btn{font:700 1.1rem 'Cormorant Garamond',serif;border:2px solid var(--oro);background:var(--rojo);color:#fff;border-radius:40px;padding:13px 28px;margin:8px;cursor:pointer}
+#musica{position:fixed;right:10px;top:10px;z-index:10;padding:6px 14px;font-size:.9rem}
+#amor{min-height:3em;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<audio id="au" src="musica.mp3" loop autoplay preload="auto"></audio>
+<canvas id="c"></canvas>
+<button class="btn" id="musica">🔇 Música</button>
+
+<div id="inicio">
+<h1>Para mi lili bella</h1>
+<button id="sobre" aria-label="Abrir mi carta"><span class="solapa"></span><span class="sello">❤</span></button>
+<p>Toca el corazón para abrir tu carta</p>
+</div>
+
+<main>
+<svg viewBox="0 0 400 300" aria-hidden="true">
+<circle cx="330" cy="70" r="30" fill="#fff3c4"/><circle cx="343" cy="62" r="27" fill="#141238"/>
+<path d="M0 250Q100 200 210 245T400 230V300H0Z" fill="#eef3ff"/>
+<path d="M55 250V190L100 152L145 190V250Z" fill="#8c2f2f"/><path d="M45 193L100 145L155 193" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>
+<rect class="foco" x="68" y="200" width="24" height="24" fill="#ffd166"/><rect x="108" y="208" width="22" height="42" fill="#3d1810"/>
+<path d="M270 70L315 135H295L335 190H312L355 252H185L228 190H205L245 135H225Z" fill="#14633f"/>
+<text x="270" y="78" text-anchor="middle" font-size="36" fill="#ffd166">★</text>
+<g><circle class="foco" cx="258" cy="125" r="6" fill="#ff4d5e"/><circle class="foco" cx="290" cy="155" r="6" fill="#ffd166"/><circle class="foco" cx="240" cy="180" r="6" fill="#6ab7ff"/><circle class="foco" cx="300" cy="212" r="6" fill="#ff4d5e"/><circle class="foco" cx="245" cy="228" r="6" fill="#ffd166"/><circle class="foco" cx="325" cy="240" r="6" fill="#6ab7ff"/></g>
+</svg>
+
+<article class="carta">
+<h2>Feliz Navidad, mi amorcito 🎄💙💙</h2>
+<p>Hoy 24 de diciembre solo quiero decirte lo inmensamente feliz que me hace tenerte en mi vida. Si pudiera pedir un deseo esta Navidad, sería poder abrazarte muy fuerte, llenarte de besitos y pasar esta noche a tu lado.</p>
+<p>Eres ese regalito tan bonito que quisiera tener conmigo en cada Navidad y en cada día de mi vida. Gracias por llenar mi corazón de tanto amor y por hacerme sentir maripositas con tus palabras.</p>
+<p>Ojalá esta sea una de muchísimas Navidades que podamos compartir, creando recuerdos preciosos y queriéndonos cada vez más.</p>
+<p class="firma">Te amo muchísimo, gracias miamorcito mi lili bella mi peshosha por este año tan bonito eres mi mejor regalo te amo un monton💙💙</p>
+</article>
+
+<div class="promesa">
+<b>A las 12:00</b>
+No estaremos juntos para decirnos en persona "Feliz Navidad" y "Feliz Año Nuevo". Pero cuando el reloj marque las 12:00 a.m., estará tu nombre en mi mente y en mi corazón, deseándote bendiciones y abrazándote en la distancia.
+</div>
+<p id="cuenta"></p>
+<button class="btn" id="abrazo">🤗 Recibir mi abrazo</button>
+<button class="btn" id="fuegos">🎆 Pedir un deseo</button>
+<p id="amor" aria-live="polite"></p>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),au=$('#au'),m=$('#musica');
+const tocar=()=>au.play().catch(()=>{});
+au.onplay=()=>m.textContent='🔊 Música';au.onpause=()=>m.textContent='🔇 Música';
+tocar();
+addEventListener('pointerup',e=>{if(e.target!=m)tocar()},{once:true});
+m.onclick=()=>au.paused?tocar():au.pause();
+$('#sobre').onclick=e=>{tocar();e.currentTarget.classList.add('abierto');setTimeout(()=>{document.body.classList.add('abrir');scrollTo(0,0);fiesta()},1000)};
+
+function cuenta(){const h=new Date(),an=new Date(2027,0,1),s=Math.max(0,Math.floor((an-h)/1000));
+$('#cuenta').textContent=s?`Para Año Nuevo faltan ${Math.floor(s/86400)} días, ${Math.floor(s/3600)%24} h, ${Math.floor(s/60)%60} min y ${s%60} s`:'¡Feliz Año Nuevo, mi amorcito!'}
+cuenta();setInterval(cuenta,1000);
+
+const c=$('#c'),x=c.getContext('2d');let W,H,P=[];
+const medir=()=>{W=c.width=innerWidth;H=c.height=innerHeight};medir();onresize=medir;
+const N=[...Array(80)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8}));
+function estallar(a,b,e){for(let i=0;i<26;i++)P.push({x:a,y:b,vx:Math.random()*8-4,vy:Math.random()*8-6,v:90,e:e[i%e.length]})}
+function fiesta(){for(let i=0;i<5;i++)setTimeout(()=>estallar(Math.random()*W,Math.random()*H*.6,['✨','❤️','💙']),i*300)}
+$('#fuegos').onclick=()=>{fiesta();$('#amor').textContent='Que nuestro deseo se cumpla: la próxima Navidad, juntos.'};
+$('#abrazo').onclick=()=>{for(let i=0;i<4;i++)setTimeout(()=>estallar(W/2,H*.7,['💞','🤗','💙']),i*200);$('#amor').textContent='Un abrazo muy, muy fuerte para ti, mi lili bella.'};
+(function f(){x.clearRect(0,0,W,H);x.fillStyle='#fffc';
+N.forEach(n=>{n.y+=n.r*.4;n.x+=Math.sin(n.y/40)*.4;if(n.y>H)n.y=-4;x.beginPath();x.arc(n.x,n.y,n.r,0,7);x.fill()});
+P=P.filter(q=>q.v-->0);x.font='20px serif';P.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.1;x.fillStyle='#fff';x.fillText(q.e,q.x,q.y)});
+requestAnimationFrame(f)})();
+</script>
+</body></html>
